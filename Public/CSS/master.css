@@ -1,0 +1,133 @@
+/* Page */
+
+body {
+    margin: 0;
+    background-color: white;
+    font-family: Arial, sans-serif;
+}
+
+
+/* Navigation bar */
+
+.navbar {
+    height: 90px;
+    background-color: #195abe;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+}
+
+.navbar a:hover {
+    background-color: #12458f;
+}
+
+
+/* Left side of navbar */
+
+.nav-left {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.nav-left img {
+    height: 50px;
+    width: auto;
+    margin: 0 20px;
+}
+
+.navbar a {
+    height: 100%;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+
+    color: white;
+    text-decoration: none;
+}
+
+
+/* Current page */
+
+.navbar a.current-page {
+    background-color: #12458f;
+    cursor: default;
+    pointer-events: none;
+}
+
+
+/* Login */
+
+.login {
+    margin-left: auto;
+}
+
+.navbar h1 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+}
+
+/*Dropdown Bar for login/logout*/
+.account-menu {
+    position: relative;
+    margin-left: auto;
+}
+
+.account-button {
+    height: 70px;
+    padding: 0 20px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.account-button:hover {
+    background-color: #12458f;
+}
+
+.dropdown-arrow {
+    margin-left: 6px;
+    font-size: 11px;
+}
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.account-dropdown.active {
+    display: block;
+}
+
+.account-info {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    background-color: white;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: #f2f2f2;
+}

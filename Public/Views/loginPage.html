@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+    <html lang="ja">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>ログイン</title>
+            <link rel="stylesheet" href="../CSS/loginStyle.css">
+            <link rel="stylesheet" href="../CSS/master.css">
+            <script src="../frontEnd.js"></script>
+        </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-left">
+                <img src="https://www.pen-kanagawa.ed.jp/shared/images/logo/13.png" alt="学校ロゴ">
+
+                <a href="./">ホーム</a>
+                <a href="./list">一覧</a>
+            </div>
+            <h1>YIS落とし物管理システム</h1>
+            <a href="/" class="login current-page">ログイン</a>
+        </nav>
+        <main class="login-page">
+
+        <form class="login-form" method="post" action="/login">
+
+            <h1>ログイン</h1>
+
+            <div class="form-group">
+                <label for="loginId">生徒番号・メールアドレス</label>
+                <input
+                    type="text"
+                    id="loginId"
+                    name="loginId"
+                    placeholder="生徒番号・メールアドレス"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">パスワード</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="パスワード"
+                    required
+                >
+
+                <a href="#" class="forgot-login">
+                    ログイン情報を忘れた場合
+                </a>
+            </div>
+
+            <button type="submit" class="login-button">
+                ログイン
+            </button>
+
+        </form>
+
+
+    </body>
+</html>

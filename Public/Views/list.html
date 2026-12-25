@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一覧</title>
+    <link rel="stylesheet" href="../CSS/listStyle.css">
+    <link rel="stylesheet" href="../CSS/master.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="nav-left">
+            <img src="https://www.pen-kanagawa.ed.jp/shared/images/logo/13.png" alt="学校ロゴ">
+
+            <a href="./" >ホーム</a>
+            <a href="/" class="current-page">一覧</a>
+        </div>
+        <h1>YIS落とし物管理システム</h1>
+        <div class="account-menu">
+        <button class="account-button" id="accountButton">
+            <span id="accountName">ログイン</span>
+            <span class="dropdown-arrow"></span>
+        </button>
+            <div class="account-dropdown" id="accountDropdown">
+                <div class="account-info">
+                    <p>ユーザ名: <span id="dropdownAccountName"></span></p>
+                </div>
+
+                <form action="/logout" method="POST">
+                    <button type="submit" class="logout-button">
+                        ログアウト
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="found-items">
+
+            <div class="list-header">
+                <h2>落とし物一覧</h2>
+
+                <button id="filterButton" type="button">
+                    絞り込み
+                </button>
+                <button id="toggleAddForm" type="button" hidden>
+                    落とし物を追加
+                </button>
+            </div>
+            
+            
+            <div id="filterPanel" class="filter-panel">
+                <h3>落としものを絞り込む</h2>
+                    <label for="itemFilter">品名</label>
+                    <input type="text" id="itemFilter" placeholder="例:財布">
+                    <label for="locationFilter">発見場所</label>
+                    <select id="locationFilter">
+                        <option value="">すべて</option>
+                        <option value="CR11">CR11</option>
+                        <option value="CR12">CR12</option>
+                        <option value="CR13">CR13</option>
+                        <option value="CR14">CR14</option>
+                        <option value="CR15">CR15</option>
+                        <option value="CR21">CR21</option>
+                        <option value="CR22">CR22</option>
+                        <option value="CR23">CR23</option>
+                        <option value="CR24">CR24</option>
+                        <option value="CR25">CR25</option>
+                        <option value="CR31">CR31</option>
+                        <option value="CR32">CR32</option>
+                        <option value="CR33">CR33</option>
+                        <option value="CR34">CR34</option>
+                        <option value="CR35">CR35</option>
+                        <option value="選択1">選択1</option>
+                        <option value="選択2">選択2</option>
+                        <option value="選択3">選択3</option>
+                        <option value="コール1">コール1</option>
+                        <option value="コール2">コール2</option>
+                        <option value="体育館">体育館</option>
+                        <option value="図書室">図書室</option>
+                        <option value="校庭">校庭</option>
+                    </select>
+                    <label for="tagFilter">タグ</label>
+                    <select id="tagFilter">
+                        <option value="">すべて</option>
+                        <option value="貴重品">貴重品</option>
+                        <option value="その他">その他</option>
+                        <option value="文房具">文房具</option>
+                        <option value="電子機器">電子機器</option>
+                        <option value="飲み物">飲み物</option>
+                        <option value="スポーツ">スポーツ</option>  
+                    </select>
+                    
+                    <button id="clearFilter" type="button">
+                        リセット
+                    </button>
+
+                    <button id="applyFilter" type="button">
+                        適用
+                    </button>
+
+            </div>
+<!-- Teacher-only controls; hidden by default -->
+            <section id="teacherControls" hidden>
+                
+
+                <form id="addItemForm" hidden>
+
+                    <label for="newItemName">品名</label>
+                    <input
+                        type="text"
+                        id="newItemName"
+                        name="name"
+                        required
+                    >
+                    <label for="newItemImage">画像（任意）</label>
+                    <input
+                        type="file"
+                        id="newItemImage"
+                        name="image"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+                    <label for="newItemLocation">発見場所</label>
+                    <select id="newItemLocation" name="location" required>
+                        <option value="">選択してください</option>
+                        <option value="CR11">CR11</option>
+                        <option value="CR12">CR12</option>
+                        <option value="CR13">CR13</option>
+                        <option value="CR14">CR14</option>
+                        <option value="CR15">CR15</option>
+                        <option value="CR21">CR21</option>
+                        <option value="CR22">CR22</option>
+                        <option value="CR23">CR23</option>
+                        <option value="CR24">CR24</option>
+                        <option value="CR25">CR25</option>
+                        <option value="CR31">CR31</option>
+                        <option value="CR32">CR32</option>
+                        <option value="CR33">CR33</option>
+                        <option value="CR34">CR34</option>
+                        <option value="CR35">CR35</option>
+                        <option value="選択1">選択1</option>
+                        <option value="選択2">選択2</option>
+                        <option value="選択3">選択3</option>
+                        <option value="コール1">コール1</option>
+                        <option value="コール2">コール2</option>
+                        <option value="体育館">体育館</option>
+                        <option value="図書室">図書室</option>
+                        <option value="校庭">校庭</option>  
+                    </select>
+
+                    <label for="newItemDeadline">回収期限</label>
+                    <input
+                        type="date"
+                        id="newItemDeadline"
+                        name="deadline"
+                        placeholder="例:2026/12/25"
+                        pattern="[0-9]{4}/[0-9]{2}/[0-9]{2}"
+                        required
+                        >
+                    <label for="newItemTag">タグ</label>
+                    <select id="newItemTag" name="tags" required>
+                        <option value="">選択してください</option>
+                        <option value="貴重品">貴重品</option>
+                        <option value="その他">その他</option>
+                        <option value="文房具">文房具</option>
+                        <option value="電子機器">電子機器</option>
+                        <option value="飲み物">飲み物</option>
+                        <option value="スポーツ">スポーツ</option>
+                    </select>
+                    <button type="button" id="cancelAddForm">キャンセル</button>
+                    <button type="submit">登録</button>
+                </form> 
+
+                
+            </section>
+                <div class="item-list">
+
+                    <div class="item-list-header">
+                        <span>品名</span>
+                        <span>発見場所</span>
+                        <span>回収期限</span>
+                        <span id="teacherActionsHeader">操作</span>
+                    </div>
+
+                    <div id="itemList"></div>
+
+                    <div id="pagination"></div>
+
+                </div>
+
+    </section>
+    </main>
+    <div id="imageModal" class="image-modal" hidden>
+        <button id="closeImageModal" class="close-image-modal"
+            type="button">&times;</button>
+
+        <img id="modalImage" src="" alt="">
+        <p id="modalImageName"></p>
+    </div>
+    <script src="../JS/frontEnd.js"></script>
+    <script src="../JS/account.js"></script>
+    <!--<script src="../JS/list.js"></script>
+</body>
+</html>

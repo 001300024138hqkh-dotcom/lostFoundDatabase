@@ -1,0 +1,567 @@
+
+.found-items {
+    width: 80%;
+    max-width: 1000px;
+    margin: 50px auto;
+}
+
+
+/* Header */
+
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.list-header h2 {
+    margin: 0;
+}
+
+
+/* Filter button */
+
+#filterButton {
+    padding: 8px 18px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #195abe;
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: 15px;
+    height: max-content;
+    width: max-content;
+}
+
+#filterButton:hover {
+    background-color: #12458f;
+}
+
+
+/* Filter panel */
+
+.filter-panel {
+    display: none;
+
+    padding: 20px;
+    margin-bottom: 20px;
+
+    background-color: #f5f5f5;
+    border-radius: 8px;
+
+    gap: 10px;
+}
+
+.filter-panel.activeFilter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-panel input,
+.filter-panel select {
+    height: 35px;
+
+    padding: 0 10px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    font-size: 14px;
+}
+
+.filter-panel button {
+    height: 35px;
+
+    padding: 0 15px;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+#applyFilter {
+    background-color: #195abe;
+    color: white;
+}
+
+#clearFilter {
+    background-color: #ddd;
+    margin-left: auto;
+}
+
+/* Add/Delete button CSS*/
+/* Add-item button */
+
+#toggleAddForm {
+    padding: 8px 18px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #195abe;
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+
+}
+
+#toggleAddForm:hover {
+    background-color: #12458f;
+}
+
+
+
+/* Add item form */
+#addItemForm {
+    display: none;
+
+    padding: 20px;
+    margin-bottom: 20px;
+
+    background-color: #f5f5f5;
+    border-radius: 8px;
+
+    gap: 10px;
+}
+
+/* Display form when it is not hidden */
+#addItemForm:not([hidden]) {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Labels */
+#addItemForm label {
+    font-size: 14px;
+}
+
+/* Input fields and dropdowns */
+#addItemForm input,
+#addItemForm select {
+    height: 35px;
+
+    padding: 0 10px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+/* File input */
+#addItemForm input[type="file"] {
+    padding: 5px 10px;
+}
+
+/* Buttons */
+#addItemForm button {
+    height: 35px;
+
+    padding: 0 15px;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+/* Register button */
+#addItemForm button[type="submit"] {
+    grid-column: 2;
+
+    background-color: #195abe;
+    color: white;
+}
+
+/* Cancel button */
+#cancelAddForm {
+    grid-column: 2;
+
+    background-color: #ddd;
+}
+
+/* Button hover effects */
+#addItemForm button[type="submit"]:hover {
+    background-color: #12458f;
+}
+
+#cancelAddForm:hover {
+    background-color: #ccc;
+}
+
+
+/* Inline editing */
+
+.item.editing {
+    background-color: #f5f5f5;
+    align-items: start;
+}
+
+/* Editing fields */
+
+.inline-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.inline-edit-field label {
+    font-weight: bold;
+    color: #333;
+}
+
+.inline-edit-input {
+    width: 100%;
+    min-width: 0;
+    height: 35px;
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.inline-edit-input:focus {
+    outline: none;
+    border-color: #195abe;
+    box-shadow: 0 0 3px rgba(25, 90, 190, 0.4);
+}
+
+/* Image input */
+
+.inline-edit-input[type="file"] {
+    height: auto;
+    padding: 5px;
+}
+
+/* Editing buttons */
+
+.save-item-button,
+.cancel-inline-edit-button {
+    width: 75px;
+    min-height: 40px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.save-item-button {
+    background-color: #195abe;
+}
+
+.save-item-button:hover {
+    background-color: #12458f;
+}
+
+.cancel-inline-edit-button {
+    background-color: #888;
+}
+
+.cancel-inline-edit-button:hover {
+    background-color: #666;
+}
+
+.save-item-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Editing layout */
+
+.item.editing .item-name-cell {
+    align-items: stretch;
+}
+
+.item.editing .item-actions {
+    flex-wrap: wrap;
+}
+
+
+/* File input */
+#editItemForm input[type="file"] {
+    padding: 5px 10px;
+}
+
+/* Buttons */
+#editItemForm button {
+    height: 35px;
+
+    padding: 0 15px;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+/* Save button */
+#editItemForm button[type="submit"] {
+    grid-column: 2;
+
+    background-color: #195abe;
+    color: white;
+}
+
+/* Cancel button */
+#cancelEdit {
+    grid-column: 2;
+
+    background-color: #ddd;
+}
+
+/* Button hover effects */
+#editItemForm button[type="submit"]:hover {
+    background-color: #12458f;
+}
+
+#cancelEdit:hover {
+    background-color: #ccc;
+}
+
+
+/* List */
+
+.item-list {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+/* Column headings */
+
+.item-list-header,
+.item {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1.5fr 180px;
+    align-items: center;
+    font-size: larger;
+}
+
+/*Student layout*/
+.item-list.student-view .item-list-header,
+.item-list.student-view .item {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.item-list-header {
+    padding: 15px 20px;
+
+    background-color: #195abe;
+    color: white;
+
+    font-weight: bold;
+}
+
+#teacherActionsHeader[hidden] {
+    display: none;
+}
+
+/* Individual items */
+
+.item {
+    padding: 15px 20px;
+
+    border-top: 1px solid #ddd;
+}
+
+.item:hover {
+    background-color: #f5f5f5;
+}
+
+.item-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/*Item-name-cell and images*/
+.item-name-cell {
+    display: flex;
+    flex-direction: column;
+    align-items:normal;
+    gap: 5px;
+}
+
+.item-thumbnail {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.item-thumbnail:hover {
+    filter: brightness(85%);
+}
+
+/*Tags*/
+.tag {
+    display: inline-block;
+
+    padding: 4px 8px;
+    margin: 2px;
+
+    background-color: #e8f0fe;
+    color: #195abe;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+}
+
+/* No results */
+
+.no-results {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+}
+
+/* Delete button */
+.delete-item-button {
+    background-color: #be1919;
+    color: white;
+    border-style: none;
+    border-radius: 5px;
+    width: 75px;
+    height: 50px;
+    font-size: large;
+}
+
+.delete-item-button:hover {
+    background-color: #730f0f;
+    cursor: pointer;
+}
+
+/* Edit button */
+.edit-item-button {
+    background-color: rgb(144, 173, 251);
+    border-style: none;
+    border-radius: 5px;
+    color: white;
+    width: 75px;
+    height: 50px;
+    font-size: large;
+}
+
+.edit-item-button:hover {
+    background-color: rgb(98, 140, 255);
+    cursor: pointer;
+}
+
+/*Pagination styling*/
+#pagination {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.pagination-info {
+    margin-bottom: 12px;
+    color: #666;
+    font-size: 14px;
+}
+
+.pagination-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination-buttons button {
+    padding: 8px 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.pagination-buttons button:hover:not(:disabled) {
+    background-color: #eee;
+}
+
+.pagination-buttons button.active {
+    background-color: #195abe;
+    color: white;
+    border-color: #195abe;
+}
+
+.pagination-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/*Image modals*/
+/* Make thumbnails clickable. */
+.item-thumbnail {
+    cursor: pointer;
+}
+
+/* Image modal background. */
+.image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background-color: rgba(0, 0, 0, 0.85);
+    padding: 30px;
+}
+
+/* Enlarged image. */
+.image-modal img {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Image name. */
+#modalImageName {
+    color: white;
+    margin-top: 15px;
+}
+
+/* Close button. */
+.close-image-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    background: none;
+    border: none;
+    color: white;
+
+    font-size: 40px;
+    cursor: pointer;
+}
+.image-modal[hidden] {
+    display: none;
+}

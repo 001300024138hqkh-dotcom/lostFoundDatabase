@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>落とし物管理</title>
+    <link rel="stylesheet" href="../CSS/homePageStyle.css">
+    <link rel="stylesheet" href="../CSS/master.css">
+    <script src="../frontEnd.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="nav-left">
+            <img src="https://www.pen-kanagawa.ed.jp/shared/images/logo/13.png" alt="学校ロゴ">
+
+            <a href="/" class="current-page">ホーム</a>
+            <a href="./list">一覧</a>
+        </div>
+        <h1>YIS落とし物管理システム</h1>
+        <div class="account-menu">
+            <button class="account-button" id="accountButton">
+                <span id="accountName">ログイン</span>
+                <span class="dropdown-arrow"></span>
+            </button>
+            <div class="account-dropdown" id="accountDropdown">
+                <div class="account-info">
+                    <span id="dropdownAccountName"></span>
+                </div>
+
+                <form action="/logout" method="POST">
+                    <button type="submit" class="logout-button">
+                        ログアウト
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="search-container">
+            <h1>何をお探しですか？</h1>
+                <form class="searchBar" id="searchForm">
+                    <input type="search" id="searchBar" placeholder="入力してください">
+                    <button type="submit">検索</button>
+                </form>
+        </div>
+        <!-- Homepage content will go here -->
+    </main>
+
+    <script src="../JS/account.js"></script>
+    <script src="../JS/homePage.js"></script>
+</body>
+</html>

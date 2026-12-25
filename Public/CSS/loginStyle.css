@@ -1,0 +1,94 @@
+.login-page {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-form {
+    width: 400px;
+    padding: 40px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    background-color: rgb(236, 236, 236);
+    border-style: solid;
+    border-color: rgb(193, 193, 193);
+    border-radius: 30px;
+}
+
+.login-form h1 {
+    margin: 0 0 30px 0;
+
+    text-align: center;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+
+    font-size: 16px;
+}
+
+.form-group input {
+    height: 42px;
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #195abe;
+}
+
+.forgot-login {
+    align-self: flex-end;
+
+    margin-top: 8px;
+
+    color: #195abe;
+    font-size: 14px;
+
+    text-decoration: none;
+}
+
+.forgot-login:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    align-self: center;
+
+    margin-top: 10px;
+    padding: 10px 40px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #195abe;
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #12458f;
+}
